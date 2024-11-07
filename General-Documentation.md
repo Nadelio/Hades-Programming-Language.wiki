@@ -1,3 +1,11 @@
+## Terminology
+Tape:\
+Cell:\
+Pointer:\
+Pointer Value:\
+Dependency:\
+Label:
+
 ## Pointer Commands
 `MOV`:\
 ...\
