@@ -1,6 +1,8 @@
 ## Terminology
 Tape:\
 Cell:\
+Stack:\
+Element:\
 Pointer:\
 Pointer Value:\
 Dependency:\
