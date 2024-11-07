@@ -29,7 +29,7 @@ A *Label* is a named index of the *Tape* that can be jumped to.
 Unsigned 16-bit number
 
 ## Pointer Commands
-`MOV [X]`:\
+### `MOV [X]`:
 Move the Pointer to the given index.
 ```nasm
 MOV [10] ; move pointer to index 10 ;
@@ -38,7 +38,7 @@ MOV [10] ; move pointer to index 10 ;
 flowchart LR
  A[Index: 0] --MOV [10]--- B[Index: 10]
 ```
-`INCP`:\
+### `INCP`:
 Move the Pointer *right* once.
 ```nasm
 INCP ; ptr++ ;
@@ -47,16 +47,16 @@ INCP ; ptr++ ;
 flowchart LR
  A[Index: 0] --INCP--- B[Index: 1]
 ```
-`DECP`:\
+### `DECP`:
 Move the pointer *left* once.
 ```nasm
 DECP ; ptr-- ;
 ```
 ```mermaid
-flowchart RL
+flowchart LR
  A[Index: 1] --DECP--- B[Index: 0]
 ```
-`WTP`:\
+### `WTP`:
 Write the Pointer's position to RAM
 ```nasm
 WTP ; RAM[ptr] = ptr ;
@@ -65,7 +65,7 @@ WTP ; RAM[ptr] = ptr ;
 flowchart LR
   A[Pointer Position] --WTP--- B["RAM[Pointer Position]"]
 ```
-`RDP`:\
+### `RDP`:
 Read the Pointer's position to the Pointer Value
 ```nasm
 RDP ; ptrVal = ptr ;
@@ -76,7 +76,7 @@ flowchart LR
 ```
 
 ## Pointer Value Commands
-`SET [X]`:\
+### `SET [X]`:
 Set the Pointer Value to the given number
 ```nasm
 SET [10] ; ptrVal = 10 ;
@@ -85,7 +85,7 @@ SET [10] ; ptrVal = 10 ;
 flowchart LR
  A[Pointer Value: 0] --SET [10]--- B[Pointer Value: 10]
 ```
-`INCV`:\
+### `INCV`:
 Increment the Pointer Value once
 ```nasm
 INCV ; ptrVal++ ;
@@ -94,7 +94,7 @@ INCV ; ptrVal++ ;
 flowchart LR
  A[Pointer Value: 0] --INCV--- B[Pointer Value: 1]
 ```
-`DECV`:\
+### `DECV`:
 Decrement the Pointer Value once
 ```nasm
 DECV ; ptrVal-- ;
@@ -103,9 +103,23 @@ DECV ; ptrVal-- ;
 flowchart RL
  A[Pointer Value: 1] --DECV--- B[Pointer Value: 0]
 ```
-`WTV`:\
-...\
-`RDV`:\
-...
+### `WTV`:
+Write the Pointer Value to RAM
+```nasm
+WTV ; RAM[ptr] = ptrVale ;
+```
+```mermaid
+flowchart LR
+  A[Pointer Value] --WTV--- B["RAM[Pointer Position]"]
+```
+### `RDV`:
+Read from RAM into the Pointer Value
+```nasm
+RDP ; ptrVal = RAM[ptr] ;
+```
+```mermaid
+flowchart LR
+ A["RAM[Pointer Position]"] --RDP--- B[Pointer Value]
+```
 
-##
+## TBD
