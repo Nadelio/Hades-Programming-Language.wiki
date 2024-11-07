@@ -5,13 +5,12 @@ Chapters:
   A. Terminology\
   B. Pointer Commands\
   C. Pointer Value Commands\
-  D. Read/Write Commands\
-  E. I/O Commands\
-  F. Dependency Commands\
-  G. Label Commands\
-  H. Stack Commands\
-  I. Syscall Commands <!-- NOP, SYS -->\
-  J. Miscellaneous Commands <!-- HLT, LOOP, INT, comments -->
+  D. I/O Commands\
+  E. Dependency Commands\
+  F. Label Commands\
+  G. Stack Commands\
+  H. Syscall Commands <!-- NOP, SYS -->\
+  I. Miscellaneous Commands <!-- WRT, HLT, LOOP, INT, comments -->
 2. Learn Hades\
   A. Examples\
   B. Tutorials\
