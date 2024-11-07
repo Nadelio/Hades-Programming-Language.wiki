@@ -17,30 +17,92 @@ An *Element* is a singular *word* on the *Stack*.
 ### Pointer:
 The *Pointer* is the index of the current *cell*.
 ### Pointer Value:
+The *Pointer Value* is the *word* stored outside of the *Tape* and *Stack*.
 ### Dependency:
+A *Dependency* is the Hades equivalent to a function in most other languages.\
+*Dependencies* interact with the same *Tape* and *Stack* as the main program.\
+*Dependencies* do not have different *Pointers* or *Pointer Values*.\
+*Dependencies* also inherit all of the *labels* and *dependencies* of the main program.\
 ### Label:
+A *Label* is a named index of the *Tape* that can be jumped to.
 ### Word:
 Unsigned 16-bit number
 
 ## Pointer Commands
-`MOV`:\
-...\
+`MOV [X]`:\
+Move the Pointer to the given index.
+```nasm
+MOV [10] ; move pointer to index 10 ;
+```
+```mermaid
+flowchart LR
+ A[Index: 0] --MOV [10]--- B[Index: 10]
+```
 `INCP`:\
-...\
+Move the Pointer *right* once.
+```nasm
+INCP ; ptr++ ;
+```
+```mermaid
+flowchart LR
+ A[Index: 0] --INCP--- B[Index: 1]
+```
 `DECP`:\
-...\
+Move the pointer *left* once.
+```nasm
+DECP ; ptr-- ;
+```
+```mermaid
+flowchart RL
+ A[Index: 1] --DECP--- B[Index: 0]
+```
 `WTP`:\
-...\
+Write the Pointer's position to RAM
+```nasm
+WTP ; RAM[ptr] = ptr ;
+```
+```mermaid
+flowchart LR
+  A[Pointer Position] --WTP--- B["RAM[Pointer Position]"]
+```
 `RDP`:\
-...
+Read the Pointer's position to the Pointer Value
+```nasm
+RDP ; ptrVal = ptr ;
+```
+```mermaid
+flowchart LR
+ A[Pointer Position] --RDP--- B[Pointer Value]
+```
 
 ## Pointer Value Commands
-`SET`:\
-...\
+`SET [X]`:\
+Set the Pointer Value to the given number
+```nasm
+SET [10] ; ptrVal = 10 ;
+```
+```mermaid
+flowchart LR
+ A[Pointer Value: 0] --SET [10]--- B[Pointer Value: 10]
+```
 `INCV`:\
-...\
+Increment the Pointer Value once
+```nasm
+INCV ; ptrVal++ ;
+```
+```mermaid
+flowchart LR
+ A[Pointer Value: 0] --INCV--- B[Pointer Value: 1]
+```
 `DECV`:\
-...\
+Decrement the Pointer Value once
+```nasm
+DECV ; ptrVal-- ;
+```
+```mermaid
+flowchart RL
+ A[Pointer Value: 1] --DECV--- B[Pointer Value: 0]
+```
 `WTV`:\
 ...\
 `RDV`:\
