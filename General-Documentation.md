@@ -23,6 +23,8 @@ A *Dependency* is the Hades equivalent to a function in most other languages.\
 *Dependencies* interact with the same *Tape* and *Stack* as the main program.\
 *Dependencies* do not have different *Pointers* or *Pointer Values*.\
 *Dependencies* also inherit all of the *labels* and *dependencies* of the main program.\
+### Alias:
+An *Alias* is the program-specific name for a *dependency*.
 ### Label:
 A *Label* is a named index of the *Tape* that can be jumped to.
 ### Word:
@@ -122,4 +124,37 @@ flowchart LR
  A["RAM[Pointer Position]"] --RDP--- B[Pointer Value]
 ```
 
-## TBD
+## I/O Commands
+### `OUT`:
+Print out the Pointer Value + 32
+```nasm
+OUT ; print(ptrVal + 32) ;
+```
+```mermaid
+flowchart LR
+ A[Pointer Value] --+32 -> OUT---C[STDOUT]
+```
+### `IN`:
+Read in from STDIN 2 bytes and store them as a word in the Pointer Value
+```nasm
+IN ; ptrVal = (int) nextChar() ;
+```
+```mermaid
+flowchart LR
+ A[STDIN] --IN--- B[ptrVal]
+```
+
+## Dependency Commands
+### `CDP [file]/[X Y] [alias]`:
+Creates a dependency from the provided file/ROM position and links it to the given alias.\
+A *dependency* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same dependency.\
+```nasm
+CDP [someFile.ebin] [foo] ; public static void foo(){...} ;
+CDP [10 10] [bar] ; public static void bar(){...} ;
+```
+```mermaid
+flowchart LR
+ A[someFile.ebin] --"CDP [someFile.ebin] [foo]"--- B[foo]
+```
+### `CALL [foo]`:
+...
