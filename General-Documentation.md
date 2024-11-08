@@ -24,7 +24,7 @@ A *Dependency* is the Hades equivalent to a function in most other languages.\
 *Dependencies* do not have different *Pointers* or *Pointer Values*.\
 *Dependencies* also inherit all of the *labels* and *dependencies* of the main program.\
 ### Alias:
-An *Alias* is the program-specific name for a *dependency*.
+An *Alias* is the program-specific name for a *dependency* or *label*.
 ### Label:
 A *Label* is a named index of the *Tape* that can be jumped to.
 ### Word:
