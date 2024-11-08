@@ -156,5 +156,47 @@ CDP [10 10] [bar] ; public static void bar(){...} ;
 flowchart LR
  A[someFile.ebin] --"CDP [someFile.ebin] [foo]"--- B[foo]
 ```
-### `CALL [foo]`:
-...
+### `CALL [alias]`:
+Run a dependency linked to the given alias.
+```nasm
+CALL [foo] ; foo() ;
+```
+```mermaid
+flowchart LR
+ A[foo] --"CALL [foo]"--- B["run(someFile.eBin)"]
+```
+
+## Label Commands
+### `CLB [alias]`
+Create a label at the current pointer position with the given alias
+```nasm
+CLB [foo] ; int foo = ptr ;
+```
+```mermaid
+flowchart LR
+ A["RAM[Pointer Position]"] --"CLB [foo]"--- B[foo]
+```
+### `DLB [alias]`
+Delete the label with the given alias
+```nasm
+DLB [foo] ; labels.remove(foo) ;
+```
+```mermaid
+flowchart LR
+ A[foo] --"DLB [foo]"--- B[ ]
+```
+### `JLB [alias]`
+Move Pointer to position of label connected to given alias
+```nasm
+JLB [foo] ; ptr = foo ;
+```
+```mermaid
+flowchart LR
+ A[ptr] --"JLB [foo]"--- B[foo]
+```
+
+## Stack Commands
+
+## Syscall Commands
+
+## Miscellaneous Commands
