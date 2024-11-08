@@ -201,13 +201,14 @@ Push Pointer Value to top of Stack and set Pointer Value to 0
 ```nasm
 PUSH ; stack.add(ptrVal) ptrVal = 0;
 ```
-![image](https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1)
+<img src="https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1" alt="Push Behavior Diagram" width="300" height="200"><br>
+
 ### `POP`
 Pop the top value from the Stack and set the Pointer Value to it
 ```nasm
 POP ; ptrVal = stack.pop() ;
 ```
-![image](https://github.com/user-attachments/assets/68dad560-b263-4c52-8012-f5d0a9b5a020)
+<img src="https://github.com/user-attachments/assets/68dad560-b263-4c52-8012-f5d0a9b5a020" alt="Push Behavior Diagram" width="300" height="200"><br>
 
 ## Syscall Commands
 ### `SYS[arg1...arg5]`
