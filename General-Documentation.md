@@ -192,7 +192,7 @@ JLB [foo] ; ptr = foo ;
 ```
 ```mermaid
 flowchart LR
- A[ptr] --"JLB [foo]"--- B[foo]
+ A[Pointer Position: 0] --"JLB [foo]"--- B[Pointer Position: foo]
 ```
 
 ## Stack Commands
