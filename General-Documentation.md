@@ -196,7 +196,38 @@ flowchart LR
 ```
 
 ## Stack Commands
+### `PUSH`
+Push Pointer Value to top of Stack and set Pointer Value to 0
+```nasm
+PUSH ; stack.add(ptrVal) ptrVal = 0;
+```
+![image](https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1)
+### `POP`
+Pop the top value from the Stack and set the Pointer Value to it
+```nasm
+POP ; ptrVal = stack.pop() ;
+```
+![image](https://github.com/user-attachments/assets/68dad560-b263-4c52-8012-f5d0a9b5a020)
 
 ## Syscall Commands
+### `SYS[arg1...arg5]`
+Send a Syscall code to the CPU of the ePUx16 architecture.\
+The first argument is always the Syscall, and the 4 following arguments are parameters for the Syscall.\
+Syscalls can use both constant integer numbers and labels.\
+The documentation for Syscall codes is in the [ePUx16 Simulator Documentation](https://github.com/Nadelio/ePU/blob/main/eBF%20External%20Programming/bin/ePUx16%20Documentation.md)
+```nasm
+SYS [14 0 0 0 0] ; System.out.print(RAM[ptr]) ;
+; [14 0 0 0 0] is the Syscall code for printing to terminal ;
+
+; assume foo is equal to 8 ;
+SYS [foo 0 0 0 0] ; Screen.clearScreen() ;
+; [8 0 0 0 0] is the Syscall code for clearing the screen of the ePUx16 ;
+```
+```mermaid
+flowchart LR
+ B[Syscall] --"SYS [14 0 0 0 0]"--- A[CPU] --"PRINT TO TERMINAL"--- C["Terminal"]
+ B --"SYS [foo 0 0 0 0]"--- F[Label Resolver] --"SYS [8 0 0 0 0]"--- D[CPU] --"CLEAR SCREEN"--- E["Screen"]
+```
 
 ## Miscellaneous Commands
+<!-- WRT, HLT, LOOP, INT, comments -->
