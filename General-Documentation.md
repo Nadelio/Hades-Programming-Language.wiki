@@ -287,7 +287,7 @@ INT [foo == bar] [baz]
 ; foo = 0 ;
 ; bar = 1 ;
 ; Tape[ptr] = 1 ;
-; if(Tape[foo] == bar){ run(baz) } ;
+; if(Tape[foo] == Tape[bar]){ run(baz) } ;
 ```
 ```mermaid
 flowchart LR
