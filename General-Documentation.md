@@ -167,7 +167,7 @@ flowchart LR
 ```
 
 ## Label Commands
-### `CLB [alias]`
+### `CLB [alias]`:
 Create a label at the current pointer position with the given alias
 ```nasm
 CLB [foo] ; int foo = ptr ;
@@ -176,7 +176,7 @@ CLB [foo] ; int foo = ptr ;
 flowchart LR
  A["Tape[Pointer Position]"] --"CLB [foo]"--- B[foo]
 ```
-### `DLB [alias]`
+### `DLB [alias]`:
 Delete the label with the given alias
 ```nasm
 DLB [foo] ; Labels.remove(foo) ;
@@ -185,7 +185,7 @@ DLB [foo] ; Labels.remove(foo) ;
 flowchart LR
  A[foo] --"DLB [foo]"--- B[ ]
 ```
-### `JLB [alias]`
+### `JLB [alias]`:
 Move Pointer to position of label connected to given alias
 ```nasm
 JLB [foo] ; ptr = foo ;
@@ -196,13 +196,13 @@ flowchart LR
 ```
 
 ## Stack Commands
-### `PUSH`
+### `PUSH`:
 Push Pointer Value to top of Stack and set Pointer Value to 0
 ```nasm
 PUSH ; Stack.add(ptrVal) ptrVal = 0;
 ```
 <img src="https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1" alt="Push Behavior Diagram" width="300" height="200"><br>
-### `POP`
+### `POP`:
 Pop the top value from the Stack and set the Pointer Value to it
 ```nasm
 POP ; ptrVal = Stack.pop() ;
@@ -210,7 +210,7 @@ POP ; ptrVal = Stack.pop() ;
 <img src="https://github.com/user-attachments/assets/68dad560-b263-4c52-8012-f5d0a9b5a020" alt="Push Behavior Diagram" width="300" height="200"><br>
 
 ## Syscall Commands
-### `SYS[arg1...arg5]`
+### `SYS[arg1...arg5]`:
 Send a Syscall code to the CPU of the ePUx16 architecture.\
 The first argument is always the Syscall, and the 4 following arguments are parameters for the Syscall.\
 Syscalls can use both constant integer numbers and labels.\
@@ -232,7 +232,7 @@ flowchart LR
 ```
 
 ## Miscellaneous Commands
-### `WRT [X]`
+### `WRT [X]`:
 Write the given number to the Tape at the current cell
 ```nasm
 WRT [10] ; Tape[ptr] = 10 ;
@@ -241,7 +241,7 @@ WRT [10] ; Tape[ptr] = 10 ;
 flowchart LR
  A["Tape[ptr]: 0"] --"WRT [10]"--- B["Tape[ptr]: 10"]
 ```
-### `HLT`
+### `HLT`:
 End the currently running program.\
 Will end a dependency but not the main program if reached inside of a dependency.\
 ```nasm
@@ -256,7 +256,7 @@ flowchart TD
  A --"HLT"--- B --"Yes"--- C --"Jump back to parent program"--- A
  B --"No"--- D
 ```
-### `LOOP [Body]`
+### `LOOP [Body]`:
 Loop body until `Tape[ptr]` is 0.\
 Loop checks at the beginning of every iteration if `Tape[ptr]` is 0
 ```nasm
@@ -275,7 +275,7 @@ flowchart LR
  A --> B --"No"--- C --> D --> A
  B --"Yes"--- E
 ```
-### INT [Conditional] [alias]
+### `INT [Conditional] [alias]`:
 If the conditional evaluates to true, run the dependency connected to the alias
 Both sides of a conditional *must be labels* (until interpreter rebuild where better type support is added)
 ```nasm
@@ -299,7 +299,7 @@ flowchart LR
  A & B --> D --True--- C
  D --False--- E
 ```
-### Comments
+### Comments:
 Comments are always in the form of block comments
 Comments are sections of the program that are ignored by the compiler and interpreter
 Comments are normally reserved for notes and/or documentation
