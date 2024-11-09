@@ -55,7 +55,7 @@ Move the pointer *left* once.
 DECP ; ptr-- ;
 ```
 ```mermaid
-flowchart LR
+flowchart RL
  A[Index: 1] --DECP--- B[Index: 0]
 ```
 ### `WTP`:
@@ -287,7 +287,7 @@ INT [foo == bar] [baz]
 ; foo = 0 ;
 ; bar = 1 ;
 ; Tape[ptr] = 1 ;
-; if(Tape[foo] == Tape[bar]){ run(baz) } ;
+; if(Tape[foo] == Tape[bar]){ baz() } ;
 ```
 ```mermaid
 flowchart LR
@@ -314,4 +314,3 @@ flowchart LR
  C[Some Other Code]
  A --> C
 ```
-<!-- comments -->
