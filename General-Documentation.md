@@ -126,22 +126,22 @@ flowchart LR
 
 ## I/O Commands
 ### `OUT`:
-Print out the Pointer Value + 32
+Print out the current cell's value + 32
 ```nasm
-OUT ; System.out.print((char) (ptrVal + 32)) ;
+OUT ; System.out.print((char) (Tape[ptr] + 32)) ;
 ```
 ```mermaid
 flowchart LR
- A[Pointer Value] --+32 -> OUT---C[STDOUT]
+ A["Tape[ptr]"] --+32 -> OUT---C[STDOUT]
 ```
 ### `IN`:
-Read in from STDIN 2 bytes and store them as a word in the Pointer Value
+Read in from STDIN 2 bytes and store them as a word in the current cell
 ```nasm
-IN ; ptrVal = (int) nextChar() ;
+IN ; Tape[ptr] = (int) nextChar() ;
 ```
 ```mermaid
 flowchart LR
- A[STDIN] --IN--- B[ptrVal]
+ A[STDIN] --IN--- B["Tape[ptr]"]
 ```
 
 ## Dependency Commands
