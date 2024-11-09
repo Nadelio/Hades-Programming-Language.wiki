@@ -277,15 +277,41 @@ flowchart LR
 ```
 ### INT [Conditional] [alias]
 If the conditional evaluates to true, run the dependency connected to the alias
+Both sides of a conditional *must be labels* (until interpreter rebuild where better type support is added)
 ```nasm
 CLB [foo]
+INCP
+CLB [bar]
 WRT [1]
-INT [foo == 1] [bar]
+INT [foo == bar] [baz]
 ; foo = 0 ;
+; bar = 1 ;
 ; Tape[ptr] = 1 ;
-; if(Tape[foo] == 1){ run(bar) } ;
+; if(Tape[foo] == bar){ run(baz) } ;
 ```
 ```mermaid
-%%Write interrupt diagram code%%
+flowchart LR
+ A[foo: 0]
+ B[bar: 1]
+ C[baz]
+ D{Conditional: is equal}
+ E[Skip]
+ A & B --> D --True--- C
+ D --False--- E
 ```
-<!-- INT, comments -->
+### Comments
+Comments are always in the form of block comments
+Comments are sections of the program that are ignored by the compiler and interpreter
+Comments are normally reserved for notes and/or documentation
+```nasm
+; this is a comment ;
+; don't forget the second semi-colon! ;
+```
+```mermaid
+flowchart LR
+ A[Some Code]
+ B@{ shape: braces, label: "Some Comment" }
+ C[Some Other Code]
+ A --> C
+```
+<!-- comments -->
