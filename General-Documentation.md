@@ -59,13 +59,13 @@ flowchart LR
  A[Index: 1] --DECP--- B[Index: 0]
 ```
 ### `WTP`:
-Write the Pointer's position to RAM
+Write the Pointer's position to Tape
 ```nasm
-WTP ; RAM[ptr] = ptr ;
+WTP ; Tape[ptr] = ptr ;
 ```
 ```mermaid
 flowchart LR
-  A[Pointer Position] --WTP--- B["RAM[Pointer Position]"]
+  A[Pointer Position] --WTP--- B["Tape[Pointer Position]"]
 ```
 ### `RDP`:
 Read the Pointer's position to the Pointer Value
@@ -106,29 +106,29 @@ flowchart RL
  A[Pointer Value: 1] --DECV--- B[Pointer Value: 0]
 ```
 ### `WTV`:
-Write the Pointer Value to RAM
+Write the Pointer Value to Tape
 ```nasm
-WTV ; RAM[ptr] = ptrVale ;
+WTV ; Tape[ptr] = ptrVale ;
 ```
 ```mermaid
 flowchart LR
-  A[Pointer Value] --WTV--- B["RAM[Pointer Position]"]
+  A[Pointer Value] --WTV--- B["Tape[Pointer Position]"]
 ```
 ### `RDV`:
-Read from RAM into the Pointer Value
+Read from Tape into the Pointer Value
 ```nasm
-RDP ; ptrVal = RAM[ptr] ;
+RDP ; ptrVal = Tape[ptr] ;
 ```
 ```mermaid
 flowchart LR
- A["RAM[Pointer Position]"] --RDP--- B[Pointer Value]
+ A["Tape[Pointer Position]"] --RDP--- B[Pointer Value]
 ```
 
 ## I/O Commands
 ### `OUT`:
 Print out the Pointer Value + 32
 ```nasm
-OUT ; print(ptrVal + 32) ;
+OUT ; System.out.print((char) (ptrVal + 32)) ;
 ```
 ```mermaid
 flowchart LR
@@ -174,12 +174,12 @@ CLB [foo] ; int foo = ptr ;
 ```
 ```mermaid
 flowchart LR
- A["RAM[Pointer Position]"] --"CLB [foo]"--- B[foo]
+ A["Tape[Pointer Position]"] --"CLB [foo]"--- B[foo]
 ```
 ### `DLB [alias]`
 Delete the label with the given alias
 ```nasm
-DLB [foo] ; labels.remove(foo) ;
+DLB [foo] ; Labels.remove(foo) ;
 ```
 ```mermaid
 flowchart LR
@@ -199,14 +199,13 @@ flowchart LR
 ### `PUSH`
 Push Pointer Value to top of Stack and set Pointer Value to 0
 ```nasm
-PUSH ; stack.add(ptrVal) ptrVal = 0;
+PUSH ; Stack.add(ptrVal) ptrVal = 0;
 ```
 <img src="https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1" alt="Push Behavior Diagram" width="300" height="200"><br>
-
 ### `POP`
 Pop the top value from the Stack and set the Pointer Value to it
 ```nasm
-POP ; ptrVal = stack.pop() ;
+POP ; ptrVal = Stack.pop() ;
 ```
 <img src="https://github.com/user-attachments/assets/68dad560-b263-4c52-8012-f5d0a9b5a020" alt="Push Behavior Diagram" width="300" height="200"><br>
 
@@ -217,7 +216,7 @@ The first argument is always the Syscall, and the 4 following arguments are para
 Syscalls can use both constant integer numbers and labels.\
 The documentation for Syscall codes is in the [ePUx16 Simulator Documentation](https://github.com/Nadelio/ePU/blob/main/eBF%20External%20Programming/bin/ePUx16%20Documentation.md)
 ```nasm
-SYS [14 0 0 0 0] ; System.out.print(RAM[ptr]) ;
+SYS [14 0 0 0 0] ; System.out.print(Tape[ptr]) ;
 ; [14 0 0 0 0] is the Syscall code for printing to terminal ;
 
 ; assume foo is equal to 8 ;
@@ -231,4 +230,60 @@ flowchart LR
 ```
 
 ## Miscellaneous Commands
-<!-- WRT, HLT, LOOP, INT, comments -->
+### `WRT [X]`
+Write the given number to the Tape at the current cell
+```nasm
+WRT [10] ; Tape[ptr] = 10 ;
+```
+```mermaid
+flowchart LR
+ A["Tape[ptr]: 0"] --"WRT [10]"--- B["Tape[ptr]: 10"]
+```
+### `HLT`
+End the currently running program.\
+Will end a dependency but not the main program if reached inside of a dependency.\
+```nasm
+HLT ; System.exit(0) ;
+```
+```mermaid
+flowchart TD
+ A["Programming running..."]
+ B@{ shape: diamond, label: "If is dependency" }
+ C["Stopping Dependency"]
+ D["Stopping program..."]
+ A --"HLT"--- B --"Yes"--- C --"Jump back to parent program"--- A
+ B --"No"--- D
+```
+### `LOOP [Body]`
+Loop body until `Tape[ptr]` is 0.\
+Loop checks at the beginning of every iteration if `Tape[ptr]` is 0
+```nasm
+LOOP [
+ INCP
+]
+; while(Tape[ptr] != 0){ ptr++ } ;
+```
+```mermaid
+flowchart LR
+ A[Beginning of Loop]
+ B{"Is Tape[ptr] zero?"}
+ C[Loop body]
+ D[End of Loop]
+ E[Skip Loop]
+ A --> B --"No"--- C --> D --> A
+ B --"Yes"--- E
+```
+### INT [Conditional] [alias]
+If the conditional evaluates to true, run the dependency connected to the alias
+```nasm
+CLB [foo]
+WRT [1]
+INT [foo == 1] [bar]
+; foo = 0 ;
+; Tape[ptr] = 1 ;
+; if(Tape[foo] == 1){ run(bar) } ;
+```
+```mermaid
+%%Write interrupt diagram code%%
+```
+<!-- INT, comments -->
