@@ -3,7 +3,7 @@
 - [Learn Hades](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades)
   - [Tutorials](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#tutorials)
   - [Challenges](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#challenges)
-  - [Solutions](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#solutions)
+  - [Solutions](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#challenge-solutions)
   - [DIY Projects](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#diy-projects)
   - [Hades Program Examples](https://github.com/Nadelio/Hades-Programming-Language/wiki/Learn-Hades#example-programs)
 - [Hades Reference Docs](https://github.com/Nadelio/Hades-Programming-Language/wiki/General-Documentation)
