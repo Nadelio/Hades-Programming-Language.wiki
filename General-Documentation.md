@@ -150,7 +150,8 @@ flowchart LR
 ## Function Commands
 ### `CDP [file]/[X Y] [alias]`:
 Creates a function from the provided file/ROM position and links it to the given alias.\
-A *function* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same function.
+A function can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same function.\
+Can using `.ebin`, `.ebf`, and `.hds` files as functions. (`.ebin` and `.ebf` files inherit their language/bytecode's limitations)
 ```nasm
 CDP [someFile.ebin] [foo] ; public static void foo(){...} ;
 CDP [10 10] [bar] ; public static void bar(){...} ;
