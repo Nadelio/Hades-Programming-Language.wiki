@@ -6,7 +6,7 @@ The *Tape* wraps around, so incrementing the *Pointer* past 65535 will wrap the 
 Decrementing past 0 will also wrap the *Pointer* around to 65535
 ### Cell:
 A *Cell* is a singular piece of the *Tape*.\
-A *cell* holds a single *word*.
+A *cell* holds a single *elements*.
 ### Stack:
 The *Stack* is a data structure intended for temporary storage of various pieces of data.\
 In the standard library, it is used to hold parameters for *functions*.\
