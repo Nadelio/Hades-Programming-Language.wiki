@@ -9,7 +9,7 @@ A *Cell* is a singular piece of the *Tape*.\
 A *cell* holds a single *word*.
 ### Stack:
 The *Stack* is a data structure intended for temporary storage of various pieces of data.\
-In the standard library, it is used to hold parameters for *dependencies*.\
+In the standard library, it is used to hold parameters for *functions*.\
 The *Stack* can hold 256 *words*.\
 If the *Stack* is overloaded, the program will throw an error and stop.
 ### Element:
@@ -21,13 +21,13 @@ There are no *instruction pointers* in Hades that the user can modify.\
 The *instruction pointer* is handled by the interpreter.
 ### Pointer Value:
 The *Pointer Value* is the *word* stored outside of the *Tape* and *Stack*.
-### Dependency:
-A *Dependency* is the Hades equivalent to a function in most other languages.\
-*Dependencies* interact with the same *Tape* and *Stack* as the main program.\
-*Dependencies* do not have different *Pointers* or *Pointer Values*.\
-*Dependencies* also inherit all of the *labels* and *dependencies* of the main program.
+### Function:
+A *Function* is the Hades equivalent to a function in most other languages.\
+*Functions* interact with the same *Tape* and *Stack* as the main program.\
+*Functions* do not have different *Pointers* or *Pointer Values*.\
+*Functions* also inherit all of the *labels* and *functions* of the main program.
 ### Alias:
-An *Alias* is the program-specific name for a *dependency* or *label*.
+An *Alias* is the program-specific name for a *function* or *label*.
 ### Label:
 A *Label* is a named index of the *Tape* that can be jumped to.
 ### Word:
@@ -147,10 +147,10 @@ flowchart LR
  A[STDIN] --IN--- B["Tape[ptr]"]
 ```
 
-## Dependency Commands
+## Function Commands
 ### `CDP [file]/[X Y] [alias]`:
-Creates a dependency from the provided file/ROM position and links it to the given alias.\
-A *dependency* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same dependency.
+Creates a function from the provided file/ROM position and links it to the given alias.\
+A *function* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same function.
 ```nasm
 CDP [someFile.ebin] [foo] ; public static void foo(){...} ;
 CDP [10 10] [bar] ; public static void bar(){...} ;
@@ -160,7 +160,7 @@ flowchart LR
  A[someFile.ebin] --"CDP [someFile.ebin] [foo]"--- B[foo]
 ```
 ### `CALL [alias]`:
-Run a dependency linked to the given alias.
+Run a function linked to the given alias.
 ```nasm
 CALL [foo] ; foo() ;
 ```
@@ -246,15 +246,15 @@ flowchart LR
 ```
 ### `HLT`:
 End the currently running program.\
-Will end a dependency but not the main program if reached inside of a dependency.
+Will end a function but not the main program if reached inside of a function.
 ```nasm
 HLT ; System.exit(0) ;
 ```
 ```mermaid
 flowchart TD
  A["Programming running..."]
- B@{ shape: diamond, label: "If is dependency" }
- C["Stopping Dependency"]
+ B@{ shape: diamond, label: "If is function" }
+ C["Stopping function"]
  D["Stopping program..."]
  A --"HLT"--- B --"Yes"--- C --"Jump back to parent program"--- A
  B --"No"--- D
@@ -279,7 +279,7 @@ flowchart LR
  B --"Yes"--- E
 ```
 ### `INT [Conditional] [alias]`:
-If the conditional evaluates to true, run the dependency connected to the alias
+If the conditional evaluates to true, run the function connected to the alias
 Both sides of a conditional *must be labels* (until interpreter rebuild where better type support is added)
 ```nasm
 CLB [foo]
