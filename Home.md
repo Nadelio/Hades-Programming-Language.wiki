@@ -6,11 +6,11 @@ Chapters:
   B. Pointer Commands\
   C. Pointer Value Commands\
   D. I/O Commands\
-  E. Dependency Commands\
+  E. Function Commands\
   F. Label Commands\
   G. Stack Commands\
-  H. Syscall Commands <!-- NOP, SYS -->\
-  I. Miscellaneous Commands <!-- WRT, HLT, LOOP, INT, comments -->
+  H. Syscall Commands\
+  I. Miscellaneous Commands
 2. Learn Hades\
   A. Examples\
   B. Tutorials\
