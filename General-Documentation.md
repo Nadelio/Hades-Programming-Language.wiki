@@ -206,7 +206,7 @@ PUSH ; Stack.add(ptrVal) ptrVal = 0;
 ```
 <img src="https://github.com/user-attachments/assets/9fa6d97d-2e9d-4fc1-8288-ba70281865b1" alt="Push Behavior Diagram" width="300" height="200"><br>
 ### `POP`:
-Pop the top value from the Stack and set the Pointer Value to it
+Pop the top element from the Stack and set the Pointer Value to that element
 ```nasm
 POP ; ptrVal = Stack.pop() ;
 ```
