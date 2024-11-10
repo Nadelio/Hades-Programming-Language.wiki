@@ -15,14 +15,17 @@ If the *Stack* is overloaded, the program will throw an error and stop.
 ### Element:
 An *Element* is a singular *word* on the *Stack*.
 ### Pointer:
-The *Pointer* is the index of the current *cell*.
+The *Pointer* is the index of the current *cell*.\
+The *Pointer* is a *data pointer*, not an *instruction pointer*.\
+There are no *instruction pointers* in Hades that the user can modify.\
+The *instruction pointer* is handled by the interpreter.
 ### Pointer Value:
 The *Pointer Value* is the *word* stored outside of the *Tape* and *Stack*.
 ### Dependency:
 A *Dependency* is the Hades equivalent to a function in most other languages.\
 *Dependencies* interact with the same *Tape* and *Stack* as the main program.\
 *Dependencies* do not have different *Pointers* or *Pointer Values*.\
-*Dependencies* also inherit all of the *labels* and *dependencies* of the main program.\
+*Dependencies* also inherit all of the *labels* and *dependencies* of the main program.
 ### Alias:
 An *Alias* is the program-specific name for a *dependency* or *label*.
 ### Label:
@@ -147,7 +150,7 @@ flowchart LR
 ## Dependency Commands
 ### `CDP [file]/[X Y] [alias]`:
 Creates a dependency from the provided file/ROM position and links it to the given alias.\
-A *dependency* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same dependency.\
+A *dependency* can have its alias changed multiple times throughout the course of a program using the `CDP` command and the same dependency.
 ```nasm
 CDP [someFile.ebin] [foo] ; public static void foo(){...} ;
 CDP [10 10] [bar] ; public static void bar(){...} ;
@@ -243,7 +246,7 @@ flowchart LR
 ```
 ### `HLT`:
 End the currently running program.\
-Will end a dependency but not the main program if reached inside of a dependency.\
+Will end a dependency but not the main program if reached inside of a dependency.
 ```nasm
 HLT ; System.exit(0) ;
 ```
