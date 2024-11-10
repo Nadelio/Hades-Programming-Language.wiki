@@ -13,6 +13,6 @@ All four of which make the language easier to work with by adding branching and 
 Hades, like eBF, does not have a built-in arithmetic system, but Hades can run both eBF, and eBin files as functions.\
 This means that Hades can run the [eBF Standard Library](https://github.com/Nadelio/ePU/blob/main/eBF%20External%20Programming/bin/STD/README.md).\
 \
-I hope that my improvements in Hades will make the language more attractive to users, and because of that, I have put extra effort into making the documentation and learning process of Hades the best it can be. If you have any issues, ideas, or comments about Hades, please, [submit an issue](https://github.com/Nadelio/Hades-Programming-Language/issues), or [start a discussion](https://github.com/Nadelio/Hades-Programming-Language/discussions).\
+I hope that my improvements in Hades will make the language more attractive to users, and because of that, I have put extra effort into making the documentation and learning process of Hades the best it can be. If you have any issues, ideas, or comments about Hades, please [submit an issue](https://github.com/Nadelio/Hades-Programming-Language/issues) or [start a discussion](https://github.com/Nadelio/Hades-Programming-Language/discussions).\
 \
 Thank you for taking the time to interact with Hades and happy coding!
