@@ -1,6 +1,6 @@
 Welcome to the Hades-Programming-Language wiki!
 #
-Hades is intended to be a more approachable version of eBF, my personal eso-lang. 
+Hades is intended to be a more approachable version of [eBF](https://github.com/Nadelio/eBF), my personal eso-lang. 
 With that, I thought that a simple way to do that was to make its instruction set look closer to Assembly. 
 As such, Hades was developed to mimic Assembly's syntax and instruction set standardization.\
 \
