@@ -169,6 +169,17 @@ CALL [foo] ; foo() ;
 flowchart LR
  A[foo] --"CALL [foo]"--- B["run(someFile.eBin)"]
 ```
+### `FUNC [alias] [body]`:
+Create a function scoped to the program file, this function is not revealed to other files when parsed or compiled.
+```nasm
+FUNC [foo] [ ; void foo() { ptr++; } ;
+  INCP
+]
+```
+```mermaid
+flowchart LR
+ A["FUNC [foo] [INCP]"]--- B[foo]
+```
 
 ## Label Commands
 ### `CLB [alias]`:
