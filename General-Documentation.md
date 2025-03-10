@@ -14,6 +14,10 @@ The *Stack* can hold 256 *elements*.\
 If the *Stack* is overloaded, the program will throw an error and stop.
 ### Element:
 An *Element* is a singular *word* on the *Stack*.
+### Hand:
+The *Hand* is a register that contains a singular *label*. The *Hand* is used for manipulating *label* data during runtime easily.
+### Held Label:
+The *Held Label* is the label currently in the *Hand*.
 ### Pointer:
 The *Pointer* is the index of the current *cell*.\
 The *Pointer* is a *data pointer*, not an *instruction pointer*.\
