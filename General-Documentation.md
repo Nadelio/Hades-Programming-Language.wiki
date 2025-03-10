@@ -213,6 +213,42 @@ JLB [foo] ; ptr = foo ;
 flowchart LR
  A[Pointer Position: 0] --"JLB [foo]"--- B[Pointer Position: foo]
 ```
+### `HOLD [alias]`:
+Move the given label to the Hand register
+```nasm
+HOLD [foo] ; Hand = foo ;
+```
+```mermaid
+flowchart LR
+ A[foo] --"HAND [foo]"--- B[Hand: foo]
+```
+### `DROP`:
+Remove the label in the Hand register
+```nasm
+DROP ; Hand = null ;
+```
+```mermaid
+flowchart LR
+ A[Hand: foo] --"DROP"--- B[Hand: null]
+```
+### `SLB [num]`:
+Set the value at the held label to the given number
+```nasm
+SLB [10] ; Tape[Hand] = 10 ;
+```
+```mermaid
+flowchart LR
+ A["Tape[foo] = 0"] --"SLB [10]"--- B["Tape[foo] = 10"]
+```
+### `SLV`:
+Set the value at the held label to the value at the pointer position
+```nasm
+TODO
+```
+```mermaid
+flowchart LR
+ TODO
+```
 
 ## Stack Commands
 ### `PUSH`:
@@ -232,16 +268,14 @@ POP ; ptrVal = Stack.pop() ;
 ### `SYS[arg1...arg5]`:
 Send a Syscall code to the CPU of the Chronos VM architecture.\
 The first argument is always the Syscall, and the 4 following arguments are parameters for the Syscall.\
-Syscalls can use both constant integer numbers and labels.\
-Syscalls can *ONLY* have one or the other, they cannot be mixed. (As of yet, possible changes coming in the future.)\
+Syscalls can use a mix of numbers and labels.\
 The documentation for Syscall codes is in the [Chronos VM Documentation](https://github.com/Nadelio/Chronos-VM/blob/main/eBF%20External%20Programming/bin/ePUx16%20Documentation.md)
 ```nasm
 SYS [14 0 0 0 0] ; System.out.print(Tape[ptr]) ;
 ; [14 0 0 0 0] is the Syscall code for printing to terminal ;
 
-; assume foo is equal to 8 ;
-; assume zero is a label equal to 0 ;
-SYS [foo zero zero zero zero] ; Screen.clearScreen() ;
+; assume clearScreen is a label equal to 8 ;
+SYS [clearScreen 0 0 0 0] ; Screen.clearScreen() ;
 ; [8 0 0 0 0] is the Syscall code for clearing the screen of the Chronos VM ;
 ```
 ```mermaid
