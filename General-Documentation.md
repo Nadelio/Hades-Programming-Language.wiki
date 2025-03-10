@@ -230,11 +230,11 @@ POP ; ptrVal = Stack.pop() ;
 
 ## Syscall Commands
 ### `SYS[arg1...arg5]`:
-Send a Syscall code to the CPU of the ePUx16 architecture.\
+Send a Syscall code to the CPU of the Chronos VM architecture.\
 The first argument is always the Syscall, and the 4 following arguments are parameters for the Syscall.\
 Syscalls can use both constant integer numbers and labels.\
 Syscalls can *ONLY* have one or the other, they cannot be mixed. (As of yet, possible changes coming in the future.)\
-The documentation for Syscall codes is in the [ePUx16 Simulator Documentation](https://github.com/Nadelio/ePU/blob/main/eBF%20External%20Programming/bin/ePUx16%20Documentation.md)
+The documentation for Syscall codes is in the [Chronos VM Documentation](https://github.com/Nadelio/Chronos-VM/blob/main/eBF%20External%20Programming/bin/ePUx16%20Documentation.md)
 ```nasm
 SYS [14 0 0 0 0] ; System.out.print(Tape[ptr]) ;
 ; [14 0 0 0 0] is the Syscall code for printing to terminal ;
@@ -242,7 +242,7 @@ SYS [14 0 0 0 0] ; System.out.print(Tape[ptr]) ;
 ; assume foo is equal to 8 ;
 ; assume zero is a label equal to 0 ;
 SYS [foo zero zero zero zero] ; Screen.clearScreen() ;
-; [8 0 0 0 0] is the Syscall code for clearing the screen of the ePUx16 ;
+; [8 0 0 0 0] is the Syscall code for clearing the screen of the Chronos VM ;
 ```
 ```mermaid
 flowchart LR
